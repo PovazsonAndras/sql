@@ -6,6 +6,8 @@ require_once "views/LayoutView.php";
 // require_once "controllers/SubjectController.php";
 require_once "controllers/Router.php";
 require_once "controllers/ClassController.php";
+require_once "controllers/MarkController.php";
+
 
 $pdo = new PDO("mysql:host=localhost;dbname=pa_school;charset=utf8", "root", "");
 

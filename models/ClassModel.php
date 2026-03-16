@@ -11,18 +11,9 @@ class ClassModel
 
     public function getAll()
     {
-        return $this->pdo
-            ->query("SELECT * FROM classes ORDER BY id DESC")
-            ->fetchAll(PDO::FETCH_ASSOC);
-    }
-    public function getYears()
-    {
-
-    }
-    public function getClassesByYear()
-    {
-        
-    }
+        $stmt = $this->pdo->query("SELECT id, grade, letter, year FROM classes ORDER BY year DESC, grade, letter");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }  
 
     public function find($id)
     {

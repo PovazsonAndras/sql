@@ -62,7 +62,11 @@ class StudentController
 
             case 'edit-student':
                 $student = $this->model->find($_GET['id']);
-                StudentView::editForm($student);
+            
+                require_once "models/ClassModel.php";
+                $classModel = new ClassModel($this->pdo);
+                $classes = $classModel->getAll();                
+                StudentView::editForm($student, $classes);
                 break;
         }
     }

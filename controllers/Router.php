@@ -2,7 +2,9 @@
 require_once "controllers/SubjectController.php";
 require_once "controllers/ClassController.php";
 require_once "controllers/StudentController.php";
+require_once "controllers/MarkController.php";
 require_once "views/HomeView.php";
+require_once "views/MaintenanceView.php";
 
 
 class Router
@@ -35,6 +37,22 @@ class Router
             case 'edit-student':                        
                 $controller = new StudentController($this->pdo);
                 $controller->handleRequest($view);
+                break;
+            case 'marks':
+            case 'add-mark':
+            case 'edit-mark':                        
+                $controller = new MarkController($this->pdo);
+                $controller->handleRequest($view);
+                break;
+            case "maintenance":
+                MaintenanceView::menu();
+                break;
+                
+            case "generate-data":
+                require_once "Install.php";
+                $install = new Install($this->pdo);
+                $install->generate();
+                MaintenanceView::generated();
                 break;
 
             default:

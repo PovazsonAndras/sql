@@ -21,8 +21,11 @@ class LayoutView
         <nav>
             <a href="index.php?view=home">Kezdőlap</a> |
             <a href="index.php?view=subjects">Tantárgyak</a> |
-            <a href="index.php?view=classes">Osztályok</a>|
-            <a href="index.php?view=students">Tanulók</a>
+            <a href="index.php?view=classes">Osztályok</a> |
+            <a href="index.php?view=students">Tanulók</a> |
+            <a href="index.php?view=marks">Jegyek</a> |
+            <a href="index.php?view=maintenance">Karbantartás</a>
+
         </nav>
         <hr>
         HTML;
@@ -33,7 +36,7 @@ class LayoutView
         echo <<<HTML
         <hr>
         <footer>
-            <p>Iskolai nyilvántartó rendszer <br> Povázson András v7 &copy; 2026</p>
+            <p>Iskolai nyilvántartó rendszer <br> Povázson András v9 &copy; 2026</p>
         </footer>
         </body>
         </html>
