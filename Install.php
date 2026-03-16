@@ -20,6 +20,10 @@ class Install {
         $this->pdo->exec("DELETE FROM classes");
         $this->pdo->exec("DELETE FROM subjects");
 
+        $this->generateSubjects();
+        $this->generateClasses();
+        $this->generateStudents();
+        $this->generateMarks();
 
     }
 
