@@ -49,4 +49,11 @@ class ClassModel
         $stmt = $this->pdo->prepare("DELETE FROM classes WHERE id = :id");
         $stmt->execute(['id' => $id]);
     }
+
+    public function getByYear(int $year): array
+    {
+        $stmt = $this->pdo->prepare("SELECT id, grade, letter FROM classes WHERE year = ?");
+        $stmt->execute([$year]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

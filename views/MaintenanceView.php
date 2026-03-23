@@ -6,7 +6,6 @@ class MaintenanceView
     {
         echo <<<HTML
             <h1>Karbantartás</h1>
-
             <ul>
                 <li><a href="index.php?view=generate-data">Teszt adatok generálása</a></li>
                 <li><a href="index.php?view=classes">Osztályok kezelése</a></li>

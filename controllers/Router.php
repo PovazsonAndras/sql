@@ -55,6 +55,12 @@ class Router
                 MaintenanceView::generated();
                 break;
 
+            case 'lists':
+                require_once "controllers/ListController.php";
+                $controller = new ListController($this->pdo);
+                $controller->handleRequest();
+                break;
+
             default:
                 HomeView::render();
         }

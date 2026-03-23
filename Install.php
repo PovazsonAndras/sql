@@ -15,10 +15,14 @@ class Install {
 
     public function generate()
     {
-        $this->pdo->exec("DELETE FROM marks");
-        $this->pdo->exec("DELETE FROM students");
-        $this->pdo->exec("DELETE FROM classes");
-        $this->pdo->exec("DELETE FROM subjects");
+        $this->pdo->exec("SET FOREIGN_KEY_CHECKS=0");
+
+        $this->pdo->exec("TRUNCATE TABLE marks");
+        $this->pdo->exec("TRUNCATE TABLE students");
+        $this->pdo->exec("TRUNCATE TABLE subjects");
+        $this->pdo->exec("TRUNCATE TABLE classes");
+
+        $this->pdo->exec("SET FOREIGN_KEY_CHECKS=1");
 
         $this->generateSubjects();
         $this->generateClasses();
@@ -78,7 +82,7 @@ class Install {
 
                 $year = rand(date("Y")-18, date("Y")-14);
                 $month = rand(1,12);
-                $day = rand(1,28);
+                $day = rand(1,31);
                 $birth_date = sprintf("%04d-%02d-%02d", $year, $month, $day);
 
                 $stmt = $this->pdo->prepare(
@@ -119,5 +123,4 @@ class Install {
             }
         }
     }
-
 }

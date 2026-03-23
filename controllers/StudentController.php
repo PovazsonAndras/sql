@@ -1,73 +1,39 @@
 <?php
-require_once "models/StudentModel.php";
-require_once "views/StudentView.php";
+require_once "models/ListModel.php";
+require_once "views/ListView.php";
 
-class StudentController
+class ListController
 {
-    private StudentModel $model;
-    private PDO $pdo; 
+    private ListModel $model;
+    private PDO $pdo;
 
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
-        $this->model = new StudentModel($pdo);
+        $this->model = new ListModel($pdo);
     }
 
-    public function handleRequest(string $view)
+    public function handleRequest()
     {
-        // --- POST műveletek ---
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $year = $_GET['year'] ?? date("Y");
+        $classId = $_GET['class_id'] ?? null;
 
-            if (isset($_POST['add-student'])) {
-                $this->model->create(
-                $_POST['name'],
-                $_POST['birth_date'],
-                $_POST['class_id']);
-                header("Location: index.php?view=students");
-                exit;
-            }
+        require_once "models/ClassModel.php";
+        $classModel = new ClassModel($this->pdo);
+        $classes = $classModel->getByYear($year);
 
-            if (isset($_POST['update-student'])) {
-                $this->model->update(
-                $_POST['id'], 
-                $_POST['name'],
-                $_POST['birth_date'],
-                $_POST['class_id']);
-                header("Location: index.php?view=students");
-                exit;
-            }
-        }
-
-        // --- GET törlés ---
-        if (isset($_GET['delete'])) {
-            $this->model->delete($_GET['delete']);
-            header("Location: index.php?view=students");
-            exit;
-        }
-
-        // --- Nézetek ---
-        switch ($view) {
-
-            case 'students':
-                $students = $this->model->getAll();
-                StudentView::list($students);
-                break;
-
-            case 'add-student':
-                require_once "models/ClassModel.php";
-                $classModel = new ClassModel($this->pdo);
-                $classes = $classModel->getAll();
-                StudentView::addForm($classes);
-                break;
-
-            case 'edit-student':
-                $student = $this->model->find($_GET['id']);
+        if ($classId) {
+            $students = $this->model->getStudentsByClass($classId);
+            $classAvg = $this->model->getClassAverage($classId);
+            $classSubjectAvg = $this->model->getClassSubjectAverages($classId);
+            $studentSubjectAvg = [];
             
-                require_once "models/ClassModel.php";
-                $classModel = new ClassModel($this->pdo);
-                $classes = $classModel->getAll();                
-                StudentView::editForm($student, $classes);
-                break;
+            foreach ($students as $student) {
+                $studentSubjectAvg[$student['id']] = $this->model->getStudentSubjectAverages($student['id']);
+                $student['avg'] = $this->model->getStudentAverage($student['id']);
+            }
         }
+
+        ListView::render($classes, $year, $classId ?? null, $students ?? [], $classAvg ?? null, $classSubjectAvg ?? [], $studentSubjectAvg ?? []);
     }
 }
